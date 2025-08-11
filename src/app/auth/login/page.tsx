@@ -7,8 +7,8 @@ import { FcGoogle } from "react-icons/fc";
 import Link from "next/link";
 
 const page = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
 
   return (
     <div className="sm:bg-blue-600 h-screen overflow-hidden flex justify-center items-center">
@@ -26,11 +26,21 @@ const page = () => {
           <form action="" className="flex flex-col gap-3 w-full md:w-[50%]">
             <div className="grid w-full max-w-sm items-center gap-3">
               <Label htmlFor="email">Email</Label>
-              <Input type="email" id="email" placeholder="Email" />
+              <Input
+                type="email"
+                id="email"
+                placeholder="Email"
+                onChange={(e) => setEmail(e.target.value)}
+              />
             </div>
             <div className="grid w-full max-w-sm items-center gap-3">
               <Label htmlFor="password">Password</Label>
-              <Input type="password" id="password" placeholder="Password" />
+              <Input
+                type="password"
+                id="password"
+                placeholder="Password"
+                onChange={(e) => setPassword(e.target.value)}
+              />
             </div>
             <Link href={""} className="text-[12px] text-right mb-2">
               Forgot your password?
