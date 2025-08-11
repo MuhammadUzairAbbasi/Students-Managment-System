@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model School {
+  id        String   @id @default(uuid())
+  name      String
+  address   String
+  logo      String?
+  users     User[]
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role
+  schoolId  String?
+  school    School?  @relation(fields: [schoolId], references: [id])
+  student   Student?
+  teacher   Teacher?
+  nonTeachingStaff NonTeachingStaff?
+  createdAt DateTime @default(now())
+}
+
+model Student {
+  id        String   @id @default(uuid())
+  grNo      String   @unique
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  class     String?
+  section   String?
+  // Add more: guardian, rollNo, etc.
+}
+
+model Teacher {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  subject   String?
+  department String?
+}
+
+model NonTeachingStaff {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  designation String?
+}
+
+
+enum Role {
+  SUPER_ADMIN
+  SCHOOL_ADMIN
+  TEACHER
+  STUDENT
+  NON_TEACHING
+  PARENT
+}
