@@ -1,18 +1,37 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { FcGoogle } from "react-icons/fc";
+import { AuthStore } from "@/store/authStore";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 
-const page = () => {
+const Login = () => {
+  const { user, login, isLoggedIn, isLoggingUp } = AuthStore();
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+  const router = useRouter();
+
+  useEffect(() => {
+    if (isLoggedIn && user) {
+      if (user.role === "SUPER_ADMIN") {
+        router.push("/superadmin/dashboard");
+      } else if (user.role === "SCHOOL_ADMIN") {
+        router.push("/school/dashboard");
+      }
+    }
+  }, [user, isLoggedIn]);
+
+  const handleLogin = async (e: any) => {
+    e.preventDefault();
+    login(email, password);
+  };
 
   return (
-    <div className="sm:bg-blue-600 h-screen overflow-hidden flex justify-center items-center">
-      <main className="md:grid flex item-center justify-center md:grid-cols-2 h-full  bg-white sm:w-[90%] sm:h-[80%]">
+    <div className="bg-blue-600 h-screen overflow-hidden flex justify-center items-center">
+      <main className="md:grid flex item-center justify-center md:grid-cols-2   bg-white w-[90%] h-[80%]">
         <div className="flex flex-col h-full justify-center items-center space-y-2">
           <h3 className="text-black font-bold mb-8 text-3xl">Welcome Back</h3>
           <Button
@@ -23,7 +42,10 @@ const page = () => {
             <p className="ml-10">Login in with Google</p>
           </Button>
           <p className="text-gray-500 m-4 text-[12px]">OR LOGIN WITH EMAIL</p>
-          <form action="" className="flex flex-col gap-3 w-full md:w-[50%]">
+          <form
+            onSubmit={handleLogin}
+            className="flex flex-col gap-3 w-full md:w-[50%]"
+          >
             <div className="grid w-full max-w-sm items-center gap-3">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -47,7 +69,7 @@ const page = () => {
             </Link>
 
             <Button className="bg-blue-800" type="submit">
-              Submit
+              {isLoggingUp ? "Logging..." : "Submit"}
             </Button>
           </form>
         </div>
@@ -63,4 +85,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Login;

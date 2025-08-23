@@ -11,10 +11,13 @@ datasource db {
 model School {
   id        String   @id @default(uuid())
   name      String
+  phone     String
   address   String
+  state     String
   logo      String?
   users     User[]
   createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
 }
 
 model User {
@@ -28,7 +31,10 @@ model User {
   student   Student?
   teacher   Teacher?
   nonTeachingStaff NonTeachingStaff?
+  active    Boolean  @default(true)   // ✅ new field
+  mustChangePassword Boolean @default(false)
   createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
 }
 
 model Student {
